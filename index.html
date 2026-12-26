@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>حسین مدق — ویدیو ادیتور و موشن گرافیک</title>
+  <meta name="description" content="پورتفولیوی حسین مدق؛ تدوین ویدیو، تصویربرداری، موشن گرافیک و طراحی محتوای خلاقانه در گوهردشت کرج." />
+  <meta name="theme-color" content="#11120f" />
+  <meta property="og:title" content="حسین مدق — Hossein Modeq" />
+  <meta property="og:description" content="ویدیو ادیتور، تصویربردار و طراح موشن گرافیک در گوهردشت کرج." />
+  <meta property="og:image" content="assets/room.webp" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preload" href="assets/fonts/press-start-2p-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/vt323-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/Vazirmatn-arabic.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <div class="room-canvas">
+    <div class="room-vignette" aria-hidden="true"></div>
+
+    <div class="crt-screen" id="crt-screen">
+      <div class="screen-glass" aria-hidden="true"></div>
+
+      <section class="boot-screen" id="boot-screen" aria-label="راه‌اندازی سیستم">
+        <div class="boot-inner">
+          <button class="power-button" id="power-button" type="button" aria-label="روشن کردن سیستم">
+            <svg viewBox="0 0 48 48" aria-hidden="true">
+              <path d="M24 5v17M14 11a16 16 0 1 0 20 0" />
+            </svg>
+          </button>
+          <p class="boot-title">HN_MODEQ_OS</p>
+          <p class="boot-hint" id="boot-hint">Press any key or the power button</p>
+          <div class="boot-progress" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+          <p class="boot-small">CAREFUL / CREATE / REPEAT</p>
+        </div>
+      </section>
+
+      <div class="desktop" id="desktop" hidden>
+        <div class="desktop-icons" id="desktop-icons" aria-label="آیکون‌های دسکتاپ"></div>
+        <section class="home-content" id="home-content" aria-label="معرفی حسین مدق"></section>
+        <div class="window-layer" id="window-layer"></div>
+
+        <footer class="taskbar" id="taskbar" aria-label="نوار وظایف">
+          <div class="taskbar-icons" id="taskbar-icons"></div>
+          <div class="taskbar-windows" id="taskbar-windows"></div>
+          <div class="taskbar-tools">
+            <button class="taskbar-tool" id="sound-toggle" type="button" aria-label="صدا" title="صدا">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4zm12-1c1.3 1.1 2 2.4 2 4s-.7 2.9-2 4m2.5-10.5c2 1.8 3 4 3 6.5s-1 4.7-3 6.5" /></svg>
+            </button>
+            <a class="taskbar-tool admin-link" href="admin.html" title="پنل مدیریت" aria-label="پنل مدیریت">A</a>
+            <time class="taskbar-clock" id="taskbar-clock" dir="ltr">00:00</time>
+          </div>
+        </footer>
+      </div>
+
+      <div class="screen-scanlines" aria-hidden="true"></div>
+      <div class="screen-glare" aria-hidden="true"></div>
+    </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </div>
+
+  <noscript>
+    <div class="noscript-message">
+      <h1>حسین مدق</h1>
+      <p>برای دیدن پورتفولیو، جاوااسکریپت مرورگر خود را فعال کنید.</p>
+      <a href="admin.html">پنل مدیریت</a>
+    </div>
+  </noscript>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

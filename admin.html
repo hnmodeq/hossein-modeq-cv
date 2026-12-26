@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>پنل مدیریت سایت — حسین مدق</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#11120f" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preload" href="assets/fonts/press-start-2p-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/Vazirmatn-arabic.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+  <header class="admin-topbar">
+    <a class="admin-brand" href="index.html" aria-label="بازگشت به سایت">
+      <span class="admin-brand-mark">HN</span>
+      <span><strong>HN_MODEQ_OS</strong><small>CONTENT MANAGER</small></span>
+    </a>
+    <div class="admin-heading"><h1>پنل مدیریت سایت</h1><p>ویرایش محتوا، نمونه‌کارها و ظاهر پورتفولیو</p></div>
+    <div class="admin-actions">
+      <span class="save-state" id="save-state">حالت محلی</span>
+      <button class="admin-btn admin-btn--primary" id="btn-save" type="button">ذخیره تغییرات</button>
+      <a class="admin-btn" href="index.html" target="_blank" rel="noopener">مشاهده سایت ↗</a>
+    </div>
+  </header>
+
+  <div class="admin-layout">
+    <aside class="admin-sidebar">
+      <div class="admin-side-label">بخش‌های سایت</div>
+      <nav id="admin-nav" aria-label="بخش‌های پنل"></nav>
+      <div class="admin-help">
+        <strong>راهنای سریع</strong>
+        <p>تغییرات را ویرایش کنید و «ذخیره تغییرات» بزنید. سایت در همین مرورگر به‌روز می‌شود.</p>
+        <p>برای انتشار دائمی، از بخش بک‌آپ خروجی <code>data.js</code> بگیرید و فایل را جایگزین کنید.</p>
+      </div>
+    </aside>
+
+    <main class="admin-main" id="admin-main"></main>
+  </div>
+
+  <div class="admin-toast" id="admin-toast" role="status" aria-live="polite"></div>
+  <script src="data.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
