@@ -1,0 +1,8 @@
+{
+  "name": "hossein-modeq-cv",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "framer-api": "5.2.1"
+  }
+}
