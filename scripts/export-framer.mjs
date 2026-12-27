@@ -113,6 +113,7 @@ try {
   await writeJson("pages.json", exported.pages);
   await writeJson("components.json", exported.components);
   await writeJson("layouts.json", exported.layouts);
+  await writeJson("layout-nodes.json", exported.layoutNodes || []);
   await writeJson("settings.json", exported.settings);
   await writeJson("collections.json", exported.collections);
   await writeJson("code-files.json", exported.codeFiles.map(({ content, ...file }) => file));
@@ -130,6 +131,8 @@ try {
   for (const { id, node } of exported.nodes) {
     await writeJson(`nodes/${safeFilePart(id)}.json`, node);
   }
+
+  await writeJson("module-urls.json", exported.moduleUrls || []);
 
   const assets = exported.assets;
   // Keep asset downloads bounded in concurrency while retaining every URL in the manifest.
