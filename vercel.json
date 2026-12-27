@@ -1,7 +1,7 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
-  "buildCommand": null,
+  "buildCommand": "node scripts/export-framer.mjs --out framer-export --manifest-only --allow-incomplete",
   "devCommand": null,
   "installCommand": null,
   "outputDirectory": ".",

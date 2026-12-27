@@ -17,6 +17,7 @@ const flag = (name) => {
 };
 const outDir = path.resolve(flag("--out") || process.env.FRAMER_EXPORT_OUT || "framer-export");
 const manifestOnly = args.includes("--manifest-only");
+const allowIncomplete = args.includes("--allow-incomplete");
 const noAssets = manifestOnly || args.includes("--no-assets");
 const projectUrl = process.env.FRAMER_PROJECT_URL || DEFAULT_PROJECT_URL;
 const expectedProjectId = process.env.FRAMER_EXPECTED_PROJECT_ID || DEFAULT_PROJECT_ID;
@@ -156,9 +157,11 @@ try {
     `Wrote ${exported.nodes.length} nodes, ${exported.codeFiles.length} code files, ` +
       `${exported.collections.length} collections and ${assets.length} asset references to ${outDir}.`,
   );
-  if (!manifest.complete) {
+  if (!manifest.complete && !allowIncomplete) {
     console.warn("Export is incomplete; inspect manifest.json errors, warnings and asset statuses.");
     process.exitCode = 2;
+  } else if (!manifest.complete) {
+    console.warn("Export is incomplete; manifest.json was written for inspection (--allow-incomplete).");
   }
 } finally {
   if (framer) {
